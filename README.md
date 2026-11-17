@@ -95,6 +95,15 @@ The swap refuses explicit targets: the NSFW check (`changeling/predictor.py`) st
 
 <br>
 
+## Two styles
+
+The swap has two looks, a switch in the window: **Classic** (InsightFace's paste) or **Deep-Live-Cam**'s look, written
+anew after [Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam)'s ideas (`dlc_style.py`): a soft oval instead
+of the square, the swapped face's colour matched to the skin it replaces, **keep my mouth** (your own lips, teeth and
+tongue), a Poisson blend, opacity and sharpness. Changeling Studio and Mimic (C++) have the same switch.
+
+From the command line: `--style deep-live-cam --keep-mouth 30` (0 the lips .. 100 down to the chin).
+
 ## Usage
 
 Start the program with arguments:

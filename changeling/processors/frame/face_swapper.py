@@ -57,7 +57,21 @@ def post_process() -> None:
     clear_face_reference()
 
 
+STYLE = None   # Deep-Live-Cam's look (dlc_style.py), when changeling.globals.swap_style says so
+
+
 def swap_face(source_face: Face, target_face: Face, temp_frame: Frame) -> Frame:
+    global STYLE
+    if changeling.globals.swap_style == 'deep-live-cam':
+        from changeling.dlc_style import Style
+        if STYLE is None:
+            STYLE = Style()
+        STYLE.on = True
+        STYLE.mouth = changeling.globals.keep_mouth is not None
+        STYLE.mouth_size = (changeling.globals.keep_mouth or 0) / 100
+        STYLE.sequence = False   # (video frames are done in several threads at once: no smoothing between them here)
+        fake, m = get_face_swapper().get(temp_frame, target_face, source_face, paste_back=False)
+        return STYLE.paste(temp_frame, fake, m, target_face)
     return get_face_swapper().get(temp_frame, target_face, source_face, paste_back=True)
 
 

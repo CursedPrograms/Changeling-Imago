@@ -120,6 +120,14 @@ def create_root(start: Callable[[], None], destroy: Callable[[], None]) -> ctk.C
     sharp_model.set(changeling.globals.face_enhancer_model)
     sharp_model.place(relx=0.1, rely=0.745, relwidth=0.42)
 
+    # the swap's look: classic, or Deep-Live-Cam's (dlc_style.py: a soft oval, the colour matched to the skin)
+    style_pick = ctk.CTkSegmentedButton(root, values=['Classic', 'Deep-Live-Cam'], command=lambda v: setattr(changeling.globals, 'swap_style', 'deep-live-cam' if v == 'Deep-Live-Cam' else 'classic'))
+    style_pick.set('Deep-Live-Cam' if changeling.globals.swap_style == 'deep-live-cam' else 'Classic')
+    style_pick.place(relx=0.6, rely=0.7, relwidth=0.3)
+    mouth_value = ctk.BooleanVar(value=changeling.globals.keep_mouth is not None)
+    mouth_switch = ctk.CTkSwitch(root, text='Keep my mouth (Deep-Live-Cam)', variable=mouth_value, cursor='hand2', command=lambda: setattr(changeling.globals, 'keep_mouth', 30 if mouth_value.get() else None))
+    mouth_switch.place(relx=0.6, rely=0.745)
+
     start_button = ctk.CTkButton(root, text='Start', cursor='hand2', command=lambda: select_output_path(start))
     start_button.place(relx=0.15, rely=0.795, relwidth=0.2, relheight=0.045)
 

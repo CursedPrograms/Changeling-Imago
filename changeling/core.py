@@ -37,6 +37,8 @@ def parse_args() -> None:
     program.add_argument('-o', '--output', help='select output file or directory', dest='output_path')
     program.add_argument('--frame-processor', help="frame processors (choices: face_swapper, face_enhancer, ...); the default swaps and then sharpens the face (GFPGAN), like the window's Sharper face switch", dest='frame_processor', default=['face_swapper', 'face_enhancer'], nargs='+')
     program.add_argument('--face-enhancer-model', help='the Sharper face model: GFPGAN (smooth, clean), CodeFormer (the most faithful) or GPEN (the most detail)', dest='face_enhancer_model', default='GFPGAN', choices=['GFPGAN', 'CodeFormer', 'GPEN'])
+    program.add_argument('--style', help="the swap's look: classic, or Deep-Live-Cam's (a soft oval, the colour matched to the skin)", dest='swap_style', default='classic', choices=['classic', 'deep-live-cam'])
+    program.add_argument('--keep-mouth', help='Deep-Live-Cam style: keep your own mouth, reaching this far towards the chin (0 the lips)', dest='keep_mouth', type=int, choices=range(101), metavar='[0-100]')
     program.add_argument('--keep-fps', help='keep target fps', dest='keep_fps', action='store_true')
     program.add_argument('--keep-frames', help='keep temporary frames', dest='keep_frames', action='store_true')
     program.add_argument('--skip-audio', help='skip target audio', dest='skip_audio', action='store_true')
@@ -64,6 +66,8 @@ def parse_args() -> None:
     changeling.globals.keep_frames = args.keep_frames
     changeling.globals.skip_audio = args.skip_audio
     changeling.globals.many_faces = args.many_faces
+    changeling.globals.swap_style = args.swap_style
+    changeling.globals.keep_mouth = args.keep_mouth
     changeling.globals.face_enhancer_model = args.face_enhancer_model
     changeling.globals.reference_face_position = args.reference_face_position
     changeling.globals.reference_frame_number = args.reference_frame_number
