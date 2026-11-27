@@ -150,6 +150,10 @@ def start() -> None:
         ok, message = False, f'Failed: {error}'
         print(f'[CHANGELING.CORE] {message}')
     if ok and changeling.globals.output_path and os.path.exists(changeling.globals.output_path):
+        out = changeling.globals.output_path
+        if is_image(out) and getattr(ui, 'INOC', None) and ui.INOC.s.get('poison'):
+            # "Save with poison": Inoculant cloaks the finished picture in place, in the background
+            ui.INOC.write(out, lambda p: shutil.copy2(out, p) is not None)
         try:
             from gallery import remember            # the Changeling gallery (gallery.py, next to run.py)
             remember(changeling.globals.output_path, 'Imago')

@@ -35,6 +35,7 @@ preview_slider = None
 source_label = None
 target_label = None
 status_label = None
+INOC = None  # Inoculant (inoculant_bridge.py, next to run.py): poison the result, cure what comes in
 progress_bar = None
 busy_buttons = []
 JOB = None
@@ -59,7 +60,7 @@ def init(start: Callable[[], None], destroy: Callable[[], None]) -> ctk.CTk:
 
 
 def create_root(start: Callable[[], None], destroy: Callable[[], None]) -> ctk.CTk:
-    global source_label, target_label, status_label, progress_bar, busy_buttons
+    global source_label, target_label, status_label, progress_bar, busy_buttons, INOC
 
     ctk.deactivate_automatic_dpi_awareness()
     ctk.set_appearance_mode('system')
@@ -148,6 +149,15 @@ def create_root(start: Callable[[], None], destroy: Callable[[], None]) -> ctk.C
 
     status_label = ctk.CTkLabel(root, text='Pick a face and a target, then Start.', justify='center')
     status_label.place(relx=0.1, rely=0.89, relwidth=0.8)
+
+    try:
+        from inoculant_bridge import InoculantBridge
+        INOC = InoculantBridge(root, update_status)
+        inoc_button = ctk.CTkButton(root, text='Inoculant: poison / cure...', cursor='hand2', fg_color='transparent',
+                                    border_width=1, command=INOC.show)
+        inoc_button.place(relx=0.1, rely=0.525, relwidth=0.8, relheight=0.045)
+    except ImportError:
+        INOC = None
 
     link_color = ctk.ThemeManager.theme.get('Link').get('text_color')
     made_by = ctk.CTkLabel(root, text='Cursed Entertainment  ·  GitHub  ·  Ko-fi', justify='center', cursor='hand2', text_color=link_color)
@@ -244,6 +254,9 @@ def select_source_path(source_path: Optional[str] = None) -> None:
         PREVIEW.withdraw()
     if source_path is None:
         source_path = ctk.filedialog.askopenfilename(title='select an source image', initialdir=RECENT_DIRECTORY_SOURCE)
+    if is_image(source_path) and INOC:
+        RECENT_DIRECTORY_SOURCE = os.path.dirname(source_path)
+        source_path = INOC.incoming(source_path)   # cured first when "Cure poison" is on
     if is_image(source_path):
         changeling.globals.source_path = source_path
         RECENT_DIRECTORY_SOURCE = os.path.dirname(changeling.globals.source_path)
@@ -262,6 +275,9 @@ def select_target_path(target_path: Optional[str] = None) -> None:
     clear_face_reference()
     if target_path is None:
         target_path = ctk.filedialog.askopenfilename(title='select an target image or video', initialdir=RECENT_DIRECTORY_TARGET)
+    if is_image(target_path) and INOC:
+        RECENT_DIRECTORY_TARGET = os.path.dirname(target_path)
+        target_path = INOC.incoming(target_path)
     if is_image(target_path):
         changeling.globals.target_path = target_path
         RECENT_DIRECTORY_TARGET = os.path.dirname(changeling.globals.target_path)

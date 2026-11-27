@@ -158,3 +158,14 @@ Using the `-s/--source`, `-t/--target` and `-o/--output` argument will run the p
     <img src="https://raw.githubusercontent.com/SynthWomb/synth.womb/main/logos/synthwomb07.png" alt="SynthWomb" style="width:200px;"/>
   </a>
 </div>
+
+## Inoculant
+
+**Inoculant: poison / cure...** (when [Inoculant](https://github.com/CursedPrograms/Inoculant) is installed):
+
+- **Save with poison:** a finished picture gets an almost invisible cloak on the faces, against face swaps and
+  face recognition. It's done in place, in the background, and the status line shows Inoculant's report.
+- **Cure poison when I open a photo:** the face and target pictures you pick are checked for a cloak and washed
+  first.
+- Every setting is a slider, and the settings are shared with the other Changelings.
+
