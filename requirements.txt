@@ -21,7 +21,7 @@ onnxruntime-coreml==1.13.1; python_version == '3.9' and sys_platform == 'darwin'
 onnxruntime-silicon==1.13.1; sys_platform == 'darwin' and platform_machine == 'arm64'
 onnxruntime-gpu==1.20.2; sys_platform != 'darwin'
 # CUDA 12 build of torch; its bundled CUDA/cuDNN DLLs are also what onnxruntime-gpu uses.
-torch==2.5.1
+torch==2.13.0
 torchvision==0.20.1
 tensorflow==2.19.0
 # Keras 2 for opennsfw2 (core.py sets TF_USE_LEGACY_KERAS=1)
